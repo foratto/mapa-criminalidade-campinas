@@ -126,3 +126,7 @@ python3 atualiza.py copia      # leva a cópia para a pasta do site
 ## Encontrou um erro?
 
 [Escreva na página de relatos](https://github.com/foratto/mapa-criminalidade-campinas/issues) e diga o que viu e em qual aba. Não publique dados pessoais nem detalhes que identifiquem vítimas.
+
+---
+
+Desenvolvido por **Foratto**.
