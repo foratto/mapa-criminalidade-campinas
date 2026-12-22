@@ -12,7 +12,8 @@ Funciona no celular e no computador, sem cadastro.
 
 </div>
 
-> [!IMPORTANT]
+> **⚠️ Importante**
+>
 > Este é um projeto independente, sem vínculo com a SSP-SP, a Polícia Civil, a Prefeitura ou qualquer órgão oficial. Em caso de perigo, ligue **190**.
 
 ## O que dá para fazer
@@ -124,4 +125,4 @@ python3 atualiza.py copia      # leva a cópia para a pasta do site
 
 ## Encontrou um erro?
 
-[Abra uma issue](https://github.com/foratto/mapa-criminalidade-campinas/issues) e diga o que viu e em qual aba. Não publique dados pessoais nem detalhes que identifiquem vítimas.
+[Escreva na página de relatos](https://github.com/foratto/mapa-criminalidade-campinas/issues) e diga o que viu e em qual aba. Não publique dados pessoais nem detalhes que identifiquem vítimas.
