@@ -4,7 +4,7 @@
 
 **Onde, quando e que tipo de crime foi registrado em Campinas (SP), desde janeiro de 2024.**
 
-### [➜ Abrir o mapa](https://foratto.github.io/mapa-criminalidade-campinas/)
+<a href="https://foratto.github.io/mapa-criminalidade-campinas/"><img src="imagens/botao.png" alt="Abrir o mapa" width="280"></a>
 
 Funciona no celular e no computador, sem cadastro.
 
