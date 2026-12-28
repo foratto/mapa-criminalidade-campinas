@@ -13,10 +13,10 @@ from concurrent.futures import ThreadPoolExecutor
 from rasterio.vrt import WarpedVRT
 from rasterio.transform import from_origin
 from rasterio.enums import Resampling
-from scipy.ndimage import uniform_filter
+from scipy.ndimage import uniform_filter,gaussian_filter
 from PIL import Image,ImageDraw
 X0,Y0,LAT=-47.3,-23.1,22.9
-DATA,QUALIDADE,PERTO='ago/2025',72,30   # quando a imagem foi feita; qualidade dos quadros; folga em volta dos registros, em unidades do mapa
+DATA,QUALIDADE,PERTO='ago/2025',78,30   # quando a imagem foi feita; qualidade dos quadros; folga em volta dos registros, em unidades do mapa
 # cenas em ordem de preferência. C e b0: desvio medido contra o Sentinel-2 (metros a leste e a norte = c0 + c1*(lon-b0) + c2*(lat-b0)); pan: desvio da banda de 2 m
 CENAS=[
  {'cena': 'CBERS_4A_WPM_20250801_203_142_L4', 'b0': [-47.24, -23.06], 'C': [[8.21, -7.95, -5.61], [9.75, -42.22, -43.36]], 'pan': [-0.4, -0.2]}]
@@ -46,6 +46,11 @@ def tons(c):
     o=[]
     for b in(3,2,1): v=le(c,b,x0,y1,n,px,Resampling.nearest);v=v[m&(v>0)];o.append([float(q) for q in np.percentile(v,[.5,99.3])])
     return o
+def nitida(I,s=.8,n=5):   # desfaz parte do borrão da câmera (Richardson-Lucy)
+    o=I.copy()
+    for _ in range(n): o*=gaussian_filter(I/np.maximum(gaussian_filter(o,s),1),s)
+    return o
+TETO=2.4;curva=lambda v:(1-np.exp(-1.35*np.maximum(0,v)**.85))/(1-np.exp(-1.35*TETO**.85))   # comprime os claros, para os telhados não virarem manchas brancas
 def quadro(i,j):
     f=f'{TRAB}/0-{i}-{j}.png'
     if os.path.exists(f): return
@@ -56,8 +61,8 @@ def quadro(i,j):
         if not falta.any(): break
         P,R,G,B=(le(c,b,x0-BORDA*PX,y1+BORDA*PX,n,PX) for b in(0,3,2,1));ok=(P>0)&(R>0)&(G>0)&(B>0)
         if not ok.any(): continue
-        ganho=np.clip(P/np.maximum(1,uniform_filter(P,5)),.5,1.8)   # o detalhe vem da banda de 2 m; a cor, das de 8 m
-        I=np.dstack([np.clip((x*ganho-lo)/(hi-lo),0,1)**.62*255 for x,(lo,hi) in zip((R,G,B),c['tons'])])[BORDA:-BORDA,BORDA:-BORDA]
+        ganho=np.clip(nitida(P)/np.maximum(1,uniform_filter(P,5)),.4,2.4)   # o detalhe vem da banda de 2 m; a cor, das de 8 m
+        I=np.dstack([np.minimum(curva((x*ganho-lo)/(hi-lo)),1)*255 for x,(lo,hi) in zip((R,G,B),c['tons'])])[BORDA:-BORDA,BORDA:-BORDA]
         k=falta&ok[BORDA:-BORDA,BORDA:-BORDA];o[k]=I[k].astype('u1');falta&=~k
     if falta.sum()>50: print('sem imagem em',i,j,int(falta.sum()),flush=True)
     Image.fromarray(o).save(f,compress_level=1)
