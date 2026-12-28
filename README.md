@@ -20,14 +20,14 @@ Funciona no celular e no computador, sem cadastro.
 
 | Aba | O que mostra |
 | --- | --- |
-| **Mapa** | A concentração de registros na cidade. De perto, a mancha de calor vira ruas coloridas. Traz também as delegacias. |
+| **Mapa** | A concentração de registros na cidade. De perto, a mancha de calor vira ruas coloridas. Dá para buscar um endereço, ver os registros perto de você, mostrar as delegacias e ligar a imagem de satélite. |
 | **Horários** | Os dias e as horas com mais registros, e a evolução mês a mês. |
-| **Lugares** | Os bairros, as ruas e os tipos de local com mais registros. |
+| **Lugares** | Os bairros, as ruas e os tipos de local com mais registros. Dá para comparar dois bairros e abrir a página de um bairro. |
 | **Trajeto** | O que já foi registrado perto do seu caminho, no horário em que você passa, de carro, a pé ou de ônibus. |
-| **Alerta** | Os estupros em locais públicos, por região, e onde buscar ajuda. |
+| **Ajuda** | O que fazer depois de um crime, as delegacias mais próximas e o alerta de estupros em locais públicos, por região. |
 | **Dados** | A comparação entre os anos, a fonte e os limites dos dados. |
 
-Em Mapa, Horários, Lugares e Dados, você pode filtrar por bairro, período, tipo de crime, horário e dia da semana.
+Em Mapa, Horários, Lugares e Dados, você pode filtrar por bairro, período, tipo de crime, horário e dia da semana. O botão **Compartilhar** envia uma imagem do mapa e um link com os filtros escolhidos. Sua localização e seu trajeto não vão junto.
 
 ### Horários e dias com mais registros
 
@@ -66,16 +66,19 @@ A SSP-SP já oculta o endereço desses registros. O bairro também foi retirado 
 | --- | --- |
 | Ocorrências | [SSP-SP](https://www.ssp.sp.gov.br/estatistica/consultas), planilhas SPDadosCriminais |
 | Linhas e pontos de ônibus | [EMDEC](https://portal.emdec.com.br/consultalinha/) |
+| Endereços | IBGE, Cadastro Nacional de Endereços para Fins Estatísticos |
 | Delegacias | Polícia Civil de São Paulo e Prefeitura de Campinas |
 | Ruas e mapa de fundo | Overture Maps Foundation e © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL) |
 | Satélite, de longe | CBERS-4A, câmera WPM, agosto de 2025. INPE/CRESDA, no [acervo aberto da AWS](https://registry.opendata.aws/cbers/). Os arquivos de `docs/sat/` são derivados dela e seguem a licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br) |
-| Satélite, de perto | [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), carregada direto do serviço da Esri. Não há cópia neste repositório. A chave de `docs/esri.json` só abre mapas base, é restrita ao endereço do site e vence em até um ano |
+| Satélite, de perto | [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9), carregada direto do serviço da Esri. Não há cópia neste repositório. A chave de `docs/esri.json` fica visível porque o navegador precisa dela. Ela só dá acesso a mapas base e tem prazo de validade |
 
 Os nomes de bairros são digitados nos boletins e variam muito. Grafias diferentes foram unidas quando as ruas ou a localização confirmavam que era o mesmo bairro.
 
 ## Para quem programa
 
-O site é estático: HTML, JavaScript puro e arquivos de dados, sem servidor nem banco de dados. Os cálculos, inclusive os do trajeto, rodam no navegador, e o trajeto digitado não é enviado a nenhum servidor.
+O site é estático: HTML, JavaScript puro e arquivos de dados, sem servidor nem banco de dados. Os cálculos, inclusive os do trajeto, rodam no navegador. O endereço, a localização e o trajeto não são enviados a nenhum servidor.
+
+Com o satélite ligado, as imagens vêm de fora: o GitHub, que hospeda o site, e a Esri recebem o endereço de internet (IP) do aparelho e sabem qual área foi aberta. Isso pode indicar a localização aproximada. Sem o satélite, a Esri não recebe nada.
 
 Para abrir no seu computador:
 
@@ -119,6 +122,7 @@ python3 atualiza.py copia      # leva a cópia para a pasta do site
 | `trechos.py` | Liga os registros às ruas |
 | `comparacao.cjs` | Calcula a base de comparação dos trajetos |
 | `alerta.py` | Soma os casos por região |
+| `enderecos.py` | Prepara a busca de endereços |
 | `baixa_onibus.py`, `onibus.py` | Baixam e preparam as linhas de ônibus |
 | `base.py`, `geo.py`, `geo_ruas.py`, `malha.py`, `delegacias.py` | Preparam o mapa de fundo, as ruas e as delegacias |
 | `satelite.py` | Gera a imagem de satélite em `docs/sat/`. Não faz parte da atualização mensal. Precisa também de `pip install rasterio pillow` |
