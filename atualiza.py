@@ -60,7 +60,7 @@ def baixa():
     if er: sys.exit('PARAR: '+' | '.join(er))
     print('BAIXADO')
 def gera():
-    pl=ler(PLANO);shutil.rmtree(COD,ignore_errors=True);shutil.copytree(PROJ,COD,ignore=shutil.ignore_patterns('__pycache__'));os.makedirs(SITE,exist_ok=True)
+    pl=ler(PLANO);shutil.rmtree(COD,ignore_errors=True);shutil.copytree(PROJ,COD,ignore=shutil.ignore_patterns('__pycache__','sat'));os.makedirs(SITE,exist_ok=True)
     def ok(*c):
         k,s=roda(*c,cwd=COD);open(f'{TRAB}/{os.path.basename(c[1])}.log','w').write(s)
         if k: sys.exit(f'PARAR: {c[1]} falhou: {s[-900:]}')
@@ -131,7 +131,7 @@ def confere():
 def copia():
     c=ler(TRAB+'/conferido.json')
     if not c or c['plano']!=ler(PLANO) or c['linhas']!=ler(SITE+'/meta.json')['linhas']: sys.exit('PARAR: rode "confere" antes.')
-    mud=[f for f in sorted(os.listdir(SITE)) if not os.path.exists(f'{NOAR}/{f}') or not filecmp.cmp(f'{SITE}/{f}',f'{NOAR}/{f}',False)]
+    mud=[f for f in sorted(os.listdir(SITE)) if os.path.isfile(f'{SITE}/{f}') and not(os.path.exists(f'{NOAR}/{f}') and filecmp.cmp(f'{SITE}/{f}',f'{NOAR}/{f}',False))]   # sat/ (satelite.py) fica fora: não muda todo mês
     for f in mud: shutil.copyfile(f'{SITE}/{f}',f'{NOAR}/{f}')
     time.sleep(10);r=[f for f in mud if not filecmp.cmp(f'{SITE}/{f}',f'{NOAR}/{f}',False)]
     if r: sys.exit(f'PARAR: não copiou direito: {r}')
